@@ -1,26 +1,145 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-marlow-bg-base: #08080a;
+  --color-marlow-bg-1: #0e0e11;
+  --color-marlow-bg-2: #15151a;
+  --color-marlow-bg-3: #1c1c22;
+
+  --color-marlow-text-primary: rgba(255, 255, 255, 0.96);
+  --color-marlow-text-secondary: rgba(255, 255, 255, 0.62);
+  --color-marlow-text-tertiary: rgba(255, 255, 255, 0.40);
+  --color-marlow-text-quiet: rgba(255, 255, 255, 0.28);
+
+  --color-marlow-accent: #b8a4ff;
+  --color-marlow-accent-deep: #7e6cff;
+  --color-marlow-accent-glow: rgba(184, 164, 255, 0.18);
+  --color-marlow-accent-soft: rgba(184, 164, 255, 0.08);
+
+  --color-marlow-positive: #7dd3a8;
+  --color-marlow-positive-soft: rgba(125, 211, 168, 0.10);
+  --color-marlow-caution: #e8b87d;
+  --color-marlow-caution-soft: rgba(232, 184, 125, 0.10);
+  --color-marlow-critical: #ff8b8b;
+  --color-marlow-critical-soft: rgba(255, 139, 139, 0.10);
+
+  --color-marlow-mat-thin: rgba(255, 255, 255, 0.04);
+  --color-marlow-mat-regular: rgba(255, 255, 255, 0.06);
+  --color-marlow-mat-thick: rgba(255, 255, 255, 0.08);
+  --color-marlow-mat-stroke: rgba(255, 255, 255, 0.07);
+  --color-marlow-mat-stroke-strong: rgba(255, 255, 255, 0.12);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --marlow-bg-base: #08080a;
+  --marlow-bg-layer-1: #0e0e11;
+  --marlow-bg-layer-2: #15151a;
+  --marlow-bg-layer-3: #1c1c22;
+
+  --marlow-text-primary: rgba(255, 255, 255, 0.96);
+  --marlow-text-secondary: rgba(255, 255, 255, 0.62);
+  --marlow-text-tertiary: rgba(255, 255, 255, 0.40);
+  --marlow-text-quiet: rgba(255, 255, 255, 0.28);
+
+  --marlow-accent-violet: #b8a4ff;
+  --marlow-accent-violet-deep: #7e6cff;
+  --marlow-accent-violet-glow: rgba(184, 164, 255, 0.18);
+
+  --marlow-semantic-green: #7dd3a8;
+  --marlow-semantic-amber: #e8b87d;
+  --marlow-semantic-critical: #ff8b8b;
+}
+
+html, body {
+  background: var(--marlow-bg-base);
+  color: var(--marlow-text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: -200px;
+  background:
+    radial-gradient(ellipse 800px 600px at 20% 10%, rgba(184, 164, 255, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 600px 500px at 80% 20%, rgba(126, 108, 255, 0.04) 0%, transparent 65%),
+    radial-gradient(ellipse 1000px 700px at 50% 100%, rgba(184, 164, 255, 0.025) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  animation: drift 28s ease-in-out infinite;
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-30px, 20px) scale(1.05); }
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.15),
+      rgba(0, 0, 0, 0.15) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+  background-size: 100% 2px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.02;
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes numberTick {
+  from { opacity: 0.5; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes sparkDraw {
+  from { clip-path: polygon(0 100%, 0 100%, 100% 100%, 100% 100%); }
+  to { clip-path: polygon(0 100%, 0 0%, 100% 0%, 100% 100%); }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(125, 211, 168, 0.5); }
+  70% { box-shadow: 0 0 0 8px rgba(125, 211, 168, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(125, 211, 168, 0); }
+}
+
+@keyframes waveAnimate {
+  0%, 100% { transform: scaleY(0.5); opacity: 0.5; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes spotlightBounce {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes dockSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tnum {
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
 }
