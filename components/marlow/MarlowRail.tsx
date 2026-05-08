@@ -75,7 +75,7 @@ export default function MarlowRail() {
           {agentTasks.map((task) => (
             <div
               key={task.name}
-              className="p-3 bg-white/[0.04] border border-white/[0.07] rounded-[14px] cursor-pointer transition-all duration-200 hover:border-white/[0.12] backdrop-blur-[16px]"
+              className="p-3 bg-white/[0.04] border border-white/[0.07] rounded-[14px] cursor-pointer transition-all duration-200 hover:border-white/[0.12] backdrop-blur-[6px]"
             >
               <div className="flex items-start gap-3">
                 <span className={`w-[22px] h-[22px] rounded-full bg-gradient-to-br ${task.pip} flex-shrink-0 relative`}>

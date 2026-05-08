@@ -163,7 +163,7 @@ export default function MarlowSidebar({
       </div>
 
       {/* Merchant card */}
-      <div className="mt-auto p-3 border border-white/[0.07] rounded-[14px] bg-white/[0.04] backdrop-blur-[20px] flex items-center gap-3">
+      <div className="mt-auto p-3 border border-white/[0.07] rounded-[14px] bg-white/[0.04] backdrop-blur-[8px] flex items-center gap-3">
         <div className="w-[34px] h-[34px] rounded-full bg-gradient-to-br from-[#f0a878] to-[#d97962] flex items-center justify-center text-xs font-semibold text-white shadow-[0_2px_8px_rgba(0,0,0,0.3)]">
           SH
         </div>

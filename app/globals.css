@@ -64,43 +64,19 @@ html, body {
 body::before {
   content: '';
   position: fixed;
-  inset: -200px;
+  inset: 0;
   background:
-    radial-gradient(ellipse 800px 600px at 20% 10%, rgba(184, 164, 255, 0.06) 0%, transparent 60%),
-    radial-gradient(ellipse 600px 500px at 80% 20%, rgba(126, 108, 255, 0.04) 0%, transparent 65%),
-    radial-gradient(ellipse 1000px 700px at 50% 100%, rgba(184, 164, 255, 0.025) 0%, transparent 70%);
+    radial-gradient(ellipse 800px 600px at 20% 10%, rgba(184, 164, 255, 0.05) 0%, transparent 60%),
+    radial-gradient(ellipse 600px 500px at 80% 20%, rgba(126, 108, 255, 0.035) 0%, transparent 65%),
+    radial-gradient(ellipse 1000px 700px at 50% 100%, rgba(184, 164, 255, 0.02) 0%, transparent 70%);
   pointer-events: none;
   z-index: 0;
-  animation: drift 28s ease-in-out infinite;
-}
-
-@keyframes drift {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(-30px, 20px) scale(1.05); }
-}
-
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image:
-    repeating-linear-gradient(
-      0deg,
-      rgba(0, 0, 0, 0.15),
-      rgba(0, 0, 0, 0.15) 1px,
-      transparent 1px,
-      transparent 2px
-    );
-  background-size: 100% 2px;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.02;
 }
 
 @keyframes cardReveal {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -142,4 +118,14 @@ body::after {
 .tnum {
   font-feature-settings: "tnum";
   font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

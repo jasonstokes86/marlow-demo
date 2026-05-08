@@ -13,13 +13,13 @@ export default function MarlowChatDock() {
         {suggestions.map((s) => (
           <button
             key={s}
-            className="px-3 py-1.5 bg-[rgba(15,15,18,0.7)] backdrop-blur-[24px] border border-white/[0.07] rounded-full text-xs text-[--marlow-text-secondary] cursor-pointer transition-all duration-180 hover:text-[--marlow-text-primary] hover:border-[--marlow-accent-violet] hover:bg-[rgba(184,164,255,0.08)]"
+            className="px-3 py-1.5 bg-[rgba(15,15,18,0.7)] backdrop-blur-[8px] border border-white/[0.07] rounded-full text-xs text-[--marlow-text-secondary] cursor-pointer transition-all duration-180 hover:text-[--marlow-text-primary] hover:border-[--marlow-accent-violet] hover:bg-[rgba(184,164,255,0.08)]"
           >
             {s}
           </button>
         ))}
       </div>
-      <div className="flex items-center gap-2 py-2 px-2 pl-4 bg-[rgba(15,15,18,0.72)] backdrop-blur-[28px] border border-white/[0.12] rounded-full shadow-[0_12px_40px_rgba(0,0,0,0.45),0_2px_6px_rgba(0,0,0,0.35)] relative"
+      <div className="flex items-center gap-2 py-2 px-2 pl-4 bg-[rgba(15,15,18,0.72)] backdrop-blur-[12px] border border-white/[0.12] rounded-full shadow-[0_12px_40px_rgba(0,0,0,0.45),0_2px_6px_rgba(0,0,0,0.35)] relative"
         style={{ animation: "dockSlideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)" }}
       >
         <div className="absolute inset-0 rounded-full bg-gradient-to-b from-white/[0.05] to-transparent pointer-events-none" />

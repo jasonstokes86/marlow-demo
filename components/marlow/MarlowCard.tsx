@@ -43,12 +43,13 @@ export default function MarlowCard({
 }) {
   return (
     <div
-      className={`relative p-6 mb-4 bg-white/[0.04] border border-white/[0.07] rounded-[20px] backdrop-blur-[20px] transition-all duration-[240ms] ease-[cubic-bezier(0.2,0,0,1)] overflow-hidden hover:border-white/[0.12] hover:-translate-y-px
-        before:content-[''] before:absolute before:inset-0 before:rounded-[20px] before:bg-gradient-to-b before:from-white/[0.04] before:to-transparent before:pointer-events-none
+      className={`relative p-6 mb-4 bg-[rgba(255,255,255,0.045)] border border-white/[0.07] rounded-[20px] transition-colors duration-200 ease-out overflow-hidden hover:border-white/[0.14]
+        before:content-[''] before:absolute before:inset-0 before:rounded-[20px] before:bg-gradient-to-b before:from-white/[0.03] before:to-transparent before:pointer-events-none
         after:content-[''] after:absolute after:left-0 after:top-[24%] after:bottom-[24%] after:w-[2px] after:opacity-50 ${accentStripe[card.variant]}`}
       style={{
         opacity: 0,
-        animation: `cardReveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) ${delay}s forwards`,
+        animation: `cardReveal 0.32s ease-out ${delay}s forwards`,
+        willChange: "opacity, transform",
       }}
     >
       {/* Eyebrow */}

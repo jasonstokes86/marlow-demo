@@ -92,7 +92,7 @@ function CardsState() {
   return (
     <>
       {cards.map((card, i) => (
-        <MarlowCard key={i} card={card} delay={0.1 + i * 0.1} />
+        <MarlowCard key={i} card={card} delay={0.04 + i * 0.04} />
       ))}
 
       {/* Section: Or ask */}
@@ -102,7 +102,7 @@ function CardsState() {
       </div>
       <div className="flex flex-wrap gap-2 mb-8">
         {["How's revenue tracking vs target?", "Returns last week", "Latest Klaviyo flow", "Build a high-LTV audience"].map((chip) => (
-          <button key={chip} className="px-3.5 py-2 bg-white/[0.04] border border-white/[0.07] rounded-full text-[13px] text-[--marlow-text-secondary] cursor-pointer transition-all duration-180 backdrop-blur-[12px] hover:text-[--marlow-text-primary] hover:border-[--marlow-accent-violet] hover:bg-[rgba(184,164,255,0.08)]">
+          <button key={chip} className="px-3.5 py-2 bg-white/[0.04] border border-white/[0.07] rounded-full text-[13px] text-[--marlow-text-secondary] cursor-pointer transition-all duration-180 backdrop-blur-[6px] hover:text-[--marlow-text-primary] hover:border-[--marlow-accent-violet] hover:bg-[rgba(184,164,255,0.08)]">
             {chip}
           </button>
         ))}
@@ -115,7 +115,7 @@ function CardsState() {
       </div>
       <div className="grid grid-cols-4 gap-3">
         {evidenceTiles.map((tile) => (
-          <div key={tile.label} className="p-4 pb-3 bg-white/[0.04] border border-white/[0.07] rounded-[14px] cursor-pointer transition-all duration-200 backdrop-blur-[16px] hover:border-white/[0.12] hover:-translate-y-px">
+          <div key={tile.label} className="p-4 pb-3 bg-white/[0.04] border border-white/[0.07] rounded-[14px] cursor-pointer transition-all duration-200 backdrop-blur-[6px] hover:border-white/[0.12] hover:-translate-y-px">
             <div className="text-[10.5px] text-[--marlow-text-quiet] uppercase tracking-[0.10em] mb-2 font-semibold">{tile.label}</div>
             <div className="text-[22px] font-medium tracking-[-0.02em] text-[--marlow-text-primary] tnum leading-[1.1]">{tile.value}</div>
             <div className={`text-[11px] mt-1 tnum ${tile.up === true ? "text-[--marlow-semantic-green]" : tile.up === false ? "text-[--marlow-semantic-critical]" : "text-[--marlow-text-tertiary]"}`}>
@@ -130,7 +130,7 @@ function CardsState() {
 
 function VoiceState({ onStart }: { onStart: () => void }) {
   return (
-    <div className="p-8 bg-white/[0.04] border border-white/[0.07] rounded-[20px] text-center backdrop-blur-[20px]">
+    <div className="p-8 bg-white/[0.04] border border-white/[0.07] rounded-[20px] text-center backdrop-blur-[8px]">
       <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[--marlow-accent-violet] to-[--marlow-accent-violet-deep] mx-auto mb-6 flex items-center justify-center shadow-[0_8px_32px_rgba(126,108,255,0.3)]">
         <div className="flex items-center gap-[2px] h-[20px]">
           {[6, 12, 8, 14, 6].map((h, i) => (
@@ -200,7 +200,7 @@ function DrilldownState() {
   ];
 
   return (
-    <div className="p-6 bg-white/[0.04] border border-white/[0.07] rounded-[20px] backdrop-blur-[20px]">
+    <div className="p-6 bg-white/[0.04] border border-white/[0.07] rounded-[20px] backdrop-blur-[8px]">
       <h3 className="text-lg font-medium text-[--marlow-text-primary] mb-2">Linen Trousers Deep Dive</h3>
       <p className="text-sm text-[--marlow-text-secondary] mb-6">Real-time stock and demand analysis</p>
       <div className="grid grid-cols-2 gap-4">
@@ -259,7 +259,7 @@ export default function Home() {
 
         {/* Briefing strip */}
         <div
-          className="mt-10 mb-8 py-4 px-5 bg-white/[0.04] border border-white/[0.07] backdrop-blur-[24px] rounded-full flex items-center gap-4 cursor-pointer transition-all duration-200 hover:bg-white/[0.06] hover:border-white/[0.12]"
+          className="mt-10 mb-8 py-4 px-5 bg-white/[0.04] border border-white/[0.07] backdrop-blur-[8px] rounded-full flex items-center gap-4 cursor-pointer transition-all duration-200 hover:bg-white/[0.06] hover:border-white/[0.12]"
           onClick={() => {
             setActiveTab("voice");
             setVoiceActive(true);
